@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Access Example</title>
+    <style>
+        .item { color: green; margin: 5px 0; }
+        p { font-size: 16px; }
+        button { margin: 5px; }
+    </style>
+</head>
+<body>
+    <center>
+
+<h1 id="myHeading">Hello DOM!</h1>
+
+<div class="item">Item 1</div>
+<div class="item">Item 2</div>
+<div class="item">Item 3</div>
+
+<p>Paragraph 1</p>
+<p>Paragraph 2</p>
+
+<button>Click Me 1</button>
+<button>Click Me 2</button>
+
+<script>
+    
+    // 1. By ID
+    const heading = document.getElementById('myHeading');
+    heading.textContent = "Heading Changed by ID!";
+
+    // 2. By Class
+    const items = document.getElementsByClassName('item');
+    // items is an HTMLCollection → convert to array to use forEach
+    Array.from(items).forEach((el, index) => {
+        el.textContent = `Updated ${el.textContent}`;
+    });
+
+    // 3. By Tag Name
+    const paragraphs = document.getElementsByTagName('p');
+    for(let i = 0; i < paragraphs.length; i++) {
+        paragraphs[i].style.color = "blue";
+    }
+
+    // 4. querySelector (first match)
+    const firstButton = document.querySelector('button');
+    firstButton.style.backgroundColor = "yellow";
+
+    // 5. querySelectorAll (all matches)
+    const allButtons = document.querySelectorAll('button');
+    allButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            alert("Button clicked: " + btn.textContent);
+        });
+    });
+</script>
+</center>
+</body>
+</html>
